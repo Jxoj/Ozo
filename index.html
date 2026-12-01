@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0878ff" />
+    <meta
+      name="description"
+      content="Meet Ozo, a little AI companion with a lot of personality."
+    />
+    <title>Ozo — your AI companion</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Chat history">
+        <div class="sidebar-top">
+          <a class="brand" href="#" aria-label="Ozo home">
+            <span class="brand-mark" aria-hidden="true">o</span>
+            <span class="brand-name">ozo<span class="brand-period">.</span></span>
+          </a>
+          <button class="sidebar-new-chat" id="new-chat" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New chat</span>
+          </button>
+        </div>
+
+        <div class="sidebar-history">
+          <p class="sidebar-label">YOUR CHATS</p>
+          <div class="empty-history">
+            <span class="empty-history-icon" aria-hidden="true">✦</span>
+            <span>Conversations will appear here</span>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="connection-status" id="connection-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Ozo · AI companion</span>
+          </div>
+          <button class="sidebar-settings" id="settings-open" type="button" aria-label="Open API settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+            <span>Settings</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="chat-heading">
+          <div class="chat-identity">
+            <div class="face-stage" aria-label="Ozo's animated face">
+              <div class="ozo-face" id="ozo-face" data-expression="idle" role="img" aria-label="Ozo's idle face">
+                <div class="face-eyes">
+                  <span class="face-eye face-eye-left"></span>
+                  <span class="face-eye face-eye-right"></span>
+                </div>
+                <span class="face-mouth"></span>
+                <span class="face-sweat"></span>
+                <span class="face-glitch"></span>
+                <span class="face-symbol"></span>
+              </div>
+            </div>
+            <div class="chat-title">
+              <h1>Ozo</h1>
+              <div class="chat-subtitle">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="stage-caption-text">Here and ready to chat</span>
+                <span class="face-label">· <strong id="face-label">Idle</strong></span>
+              </div>
+            </div>
+          </div>
+          <span class="header-badge"><span aria-hidden="true">✳</span> OpenRouter models</span>
+        </header>
+
+        <section class="chat-panel" aria-label="Chat with Ozo">
+          <div class="messages" id="messages" aria-live="polite" aria-label="Conversation">
+            <div class="welcome-message" id="welcome-message">
+              <span class="welcome-sparkle" aria-hidden="true">✦</span>
+              <p class="welcome-eyebrow">YOUR AI COMPANION</p>
+              <h2>Hey, I'm Ozo.</h2>
+              <p class="welcome-copy">A little personality, a lot of possibilities. What’s on your mind?</p>
+              <div class="suggestion-list" aria-label="Try asking Ozo">
+                <button class="suggestion" type="button">Help me write a message</button>
+                <button class="suggestion" type="button">Explain something simply</button>
+                <button class="suggestion" type="button">Brainstorm a few ideas</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <form class="composer" id="chat-form">
+              <label class="sr-only" for="message-input">Message Ozo</label>
+              <textarea id="message-input" rows="1" placeholder="Message Ozo..." maxlength="12000"></textarea>
+              <div class="composer-bottom">
+                <div class="model-picker">
+                  <span class="model-sparkle" aria-hidden="true">✳</span>
+                  <label class="sr-only" for="model-select">Free model</label>
+                  <select id="model-select" title="Choose a free OpenRouter model">
+                    <option value="openrouter/free">Auto · best free model</option>
+                  </select>
+                  <span class="free-pill">FREE</span>
+                </div>
+                <button class="send-button" id="send-button" type="submit" aria-label="Send message" title="Send message">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                </button>
+              </div>
+            </form>
+            <p class="composer-note">Ozo can make mistakes. Keep your API key private.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="settings-dialog" id="settings-dialog">
+      <form class="settings-card" id="settings-form" method="dialog">
+        <button class="dialog-close" id="settings-close" type="button" aria-label="Close settings">×</button>
+        <span class="settings-icon" aria-hidden="true">✳</span>
+        <p class="eyebrow">ONE QUICK SETUP</p>
+        <h2>Connect your OpenRouter key</h2>
+        <p class="settings-description">Your local keys.json is loaded automatically. You can also paste a key for this browser session only.</p>
+        <label class="key-label" for="api-key">OpenRouter API key</label>
+        <input id="api-key" name="api-key" type="password" placeholder="sk-or-v1-..." autocomplete="off" spellcheck="false" />
+        <p class="settings-error" id="settings-error" role="alert"></p>
+        <button class="connect-button" type="submit">Use key for this session <span aria-hidden="true">→</span></button>
+        <a class="key-link" href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">Get a key from OpenRouter ↗</a>
+        <p class="settings-footnote">Free model availability and rate limits are managed by OpenRouter.</p>
+      </form>
+    </dialog>
+  </body>
+</html>
