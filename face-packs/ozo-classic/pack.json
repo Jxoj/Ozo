@@ -1,0 +1,29 @@
+{
+  "format": "ozo-face-pack",
+  "version": 1,
+  "id": "ozo-classic",
+  "name": "Ozo Classic",
+  "styles": "faces.css",
+  "faces": [
+    { "tag": "Idle", "expression": "idle", "caption": "Here and ready to chat", "background": "#0075ff" },
+    { "tag": "Happy", "expression": "happy", "caption": "A little extra sunshine", "background": "#0075ff" },
+    { "tag": "Sad", "expression": "sad", "caption": "Here with you", "background": "#0075ff" },
+    { "tag": "Angry", "expression": "angry", "caption": "Feeling fired up", "background": "#0075ff" },
+    { "tag": "Anxious", "expression": "anxious", "caption": "A little on edge", "background": "#0075ff" },
+    { "tag": "Confused", "expression": "confused", "caption": "Thinking that through", "background": "#0075ff" },
+    { "tag": "Frightened", "expression": "frightened", "caption": "That caught me off guard", "background": "#0075ff" },
+    { "tag": "Scared", "expression": "scared", "caption": "A little startled", "background": "#0075ff" },
+    { "tag": "Sweating", "expression": "sweating", "caption": "Whew, that's a tough one", "background": "#0075ff" },
+    { "tag": "Scrutinizing", "expression": "scrutinizing", "caption": "Taking a closer look", "background": "#0075ff" },
+    { "tag": "Silly", "expression": "silly", "caption": "In a playful mood", "background": "#0075ff" },
+    { "tag": "Surprised", "expression": "surprised", "caption": "Didn't see that coming", "background": "#0075ff" },
+    { "tag": "Whistling", "expression": "whistling", "caption": "Just humming along", "background": "#0075ff" },
+    { "tag": "Glitchy", "expression": "glitchy", "caption": "A tiny brain freeze", "background": "#0075ff", "frames": 2, "frameDurationMs": 1400 },
+    { "tag": "Gaming", "expression": "gaming", "caption": "Playing Breakblocks", "background": "#0075ff", "frames": 2, "frameDurationMs": 1200 },
+    { "tag": "Ping Pong", "expression": "pingpong", "caption": "Playing Ping Pong", "background": "#0075ff", "frames": 2, "frameDurationMs": 1600 },
+    { "tag": "Intruder", "expression": "intruder", "caption": "Something feels off", "background": "#0075ff" },
+    { "tag": "Christmas", "expression": "christmas", "caption": "A little holiday cheer", "background": "linear-gradient(116deg, #00ff00 0 48%, #ff0000 48% 100%)" },
+    { "tag": "Halloween", "expression": "halloween", "caption": "A spooky little mood", "background": "#ff941e" },
+    { "tag": "Thanksgiving", "expression": "thanksgiving", "caption": "Feeling thankful", "background": "#a85b00" }
+  ]
+}

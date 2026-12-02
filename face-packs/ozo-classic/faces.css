@@ -1,0 +1,369 @@
+.ozo-face[data-face-pack="ozo-classic"] .face-eye {
+  border-radius: 16% / 8.5%;
+  background: #fff;
+}
+
+.ozo-face[data-face-pack="ozo-classic"] .face-mouth {
+  border-radius: 8% / 5%;
+  background: #000;
+}
+
+.ozo-face[data-face-pack="ozo-classic"] .face-symbol::before,
+.ozo-face[data-face-pack="ozo-classic"] .face-symbol::after {
+  position: absolute;
+  color: #fff;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  line-height: 1;
+  content: "";
+  opacity: 0;
+  transform: scale(.88);
+  transition: top .5s cubic-bezier(.2,.8,.2,1), left .5s cubic-bezier(.2,.8,.2,1), right .5s cubic-bezier(.2,.8,.2,1), opacity .32s ease, transform .5s cubic-bezier(.2,.8,.2,1), font-size .5s ease;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="happy"] .face-eye::after {
+  position: absolute;
+  top: 82%;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0075ff;
+  content: "";
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="christmas"] .face-eye::after {
+  position: absolute;
+  top: 82%;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  content: "";
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="christmas"] .face-eye-left::after {
+  background: #00ff00;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="christmas"] .face-eye-right::after {
+  background: #ff0000;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="sad"] .face-eye-left,
+.ozo-face[data-face-pack="ozo-classic"][data-expression="glitchy"] .face-eye-left {
+  clip-path: polygon(0 22%, 100% 0, 100% 100%, 0 100%);
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="sad"] .face-eye-right,
+.ozo-face[data-face-pack="ozo-classic"][data-expression="glitchy"] .face-eye-right {
+  clip-path: polygon(0 0, 100% 22%, 100% 100%, 0 100%);
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="angry"] .face-eye-left {
+  clip-path: polygon(0 0, 100% 22%, 100% 100%, 0 100%);
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="angry"] .face-eye-right {
+  clip-path: polygon(0 22%, 100% 0, 100% 100%, 0 100%);
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="anxious"] .face-mouth,
+.ozo-face[data-face-pack="ozo-classic"][data-expression="scared"] .face-mouth {
+  top: 72.1%;
+  left: 46.7%;
+  width: 6.7%;
+  height: 11.8%;
+  border-radius: 30% / 18%;
+  opacity: 1;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="anxious"] .face-mouth {
+  animation: ozo-anxious-mouth 1.15s ease-in-out infinite alternate;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="confused"] .face-eye-left {
+  top: 35%;
+  left: 15.2%;
+  width: 31.5%;
+  height: 30%;
+  border-radius: 10% / 16%;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="confused"] .face-eye-right {
+  top: 22%;
+  left: 60.7%;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="confused"] .face-symbol::before {
+  top: 12%;
+  right: 14%;
+  content: "?";
+  font-size: 7cqw;
+  opacity: 1;
+  transform: rotate(12deg);
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="frightened"] .face-mouth {
+  top: 61.1%;
+  left: 42.2%;
+  width: 18%;
+  height: 32%;
+  border-radius: 8% / 5%;
+  opacity: 1;
+  transform: rotate(-9deg);
+  animation: ozo-gasp .8s ease-in-out infinite alternate;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="scared"] .face-eye-left {
+  top: 40.6%;
+  left: 23.6%;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="scared"] .face-eye-right {
+  top: 22%;
+  left: 61.8%;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="sweating"] .face-sweat {
+  top: 13%;
+  left: 16%;
+  width: 6.2%;
+  height: 13%;
+  clip-path: polygon(50% 0, 91% 48%, 100% 75%, 86% 96%, 50% 100%, 14% 96%, 0 75%, 9% 48%);
+  background: #00eeee;
+  opacity: 1;
+  animation: ozo-sweat-fall 1.4s ease-in-out infinite alternate;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="sweating"] .face-sweat::before,
+.ozo-face[data-face-pack="ozo-classic"][data-expression="sweating"] .face-sweat::after {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  clip-path: inherit;
+  background: inherit;
+  content: "";
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="sweating"] .face-sweat::before {
+  top: 132%;
+  left: 132%;
+  transform: scale(.65);
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="sweating"] .face-sweat::after {
+  top: 270%;
+  left: 670%;
+  transform: scale(.72);
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="scrutinizing"] .face-eye {
+  top: 44.8%;
+  height: 10.9%;
+  border-radius: 16% / 22%;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="silly"] .face-eye-left {
+  left: 0;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="silly"] .face-eye-right {
+  left: 83.1%;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="surprised"] .face-symbol::before {
+  top: 5%;
+  right: 12%;
+  content: "!";
+  font-size: 13cqw;
+  opacity: 1;
+  transform: rotate(38deg);
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="surprised"] .face-mouth {
+  top: 65%;
+  left: 41.5%;
+  width: 17%;
+  height: 30%;
+  border-radius: 15% / 10%;
+  opacity: 1;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="whistling"] .face-mouth {
+  top: 82.6%;
+  left: 46.3%;
+  width: 7.3%;
+  height: 13%;
+  border-radius: 42% / 38%;
+  opacity: 1;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="whistling"] .face-symbol::after {
+  top: 72%;
+  left: 58%;
+  content: "♫";
+  font-size: 7cqw;
+  opacity: 1;
+  transform: rotate(12deg);
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="glitchy"] .face-eye-left,
+.ozo-face[data-face-pack="ozo-classic"][data-expression="glitchy"] .face-eye-right {
+  animation: ozo-glitch-shear 1.4s ease-in-out infinite alternate;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="glitchy"] .face-symbol::before {
+  top: 5%;
+  right: 12%;
+  content: "!";
+  font-size: 11cqw;
+  opacity: 1;
+  transform: rotate(12deg);
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="glitchy"] .face-glitch {
+  background: repeating-linear-gradient(0deg, transparent 0 7px, #d6ecff 7px 8px);
+  opacity: .08;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="gaming"] .face-eye {
+  top: 3.4%;
+  left: 29.8%;
+  width: 8.1%;
+  height: 7.8%;
+  border-radius: 18% / 22%;
+  box-shadow:
+    12.6cqw 0 #fff, 25.2cqw 0 #fff,
+    0 9.6cqh #fff, 12.6cqw 9.6cqh #fff, 25.2cqw 9.6cqh #fff,
+    0 19.2cqh #fff, 12.6cqw 19.2cqh #fff, 25.2cqw 19.2cqh #fff,
+    0 28.8cqh #fff, 25.2cqw 28.8cqh #fff;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="gaming"] .face-eye-right {
+  opacity: 0;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="gaming"] .face-symbol::before {
+  top: 22.5%;
+  left: 46.5%;
+  width: 6.9%;
+  height: 12.2%;
+  border-radius: 12% / 8%;
+  background: #000;
+  content: "";
+  opacity: 0;
+  transform: none;
+  animation: ozo-gaming-tile-frame 1.2s ease-in-out infinite alternate;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="gaming"] .face-mouth {
+  top: 67.2%;
+  left: 34.3%;
+  width: 31.5%;
+  height: 30%;
+  border-radius: 8% / 5%;
+  opacity: 1;
+  animation: ozo-gaming-mouth-frame 1.2s ease-in-out infinite alternate;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="pingpong"] .face-eye-left {
+  top: 37%;
+  left: 3.2%;
+  animation: ozo-pingpong-left-frame 1.8s linear infinite;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="pingpong"] .face-eye-right {
+  top: 2.8%;
+  left: 78.8%;
+  animation: ozo-pingpong-right-frame 1.8s linear infinite;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="pingpong"] .face-mouth {
+  top: 30.7%;
+  left: 65.4%;
+  width: 6.9%;
+  height: 12.2%;
+  border-radius: 8% / 5%;
+  opacity: 1;
+  animation: ozo-pingpong-ball-frame 1.8s linear infinite;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="intruder"] .face-eye-left {
+  top: 37%;
+  left: 3.2%;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="intruder"] .face-eye-right {
+  top: 2.8%;
+  left: 78.8%;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="intruder"] .face-mouth {
+  top: 30.7%;
+  left: 65.4%;
+  width: 6.9%;
+  height: 12.2%;
+  border-radius: 8% / 5%;
+  opacity: 1;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="halloween"] .face-symbol::before {
+  top: 3%;
+  right: 4%;
+  width: 14.2%;
+  height: 18.7%;
+  background: #000;
+  opacity: 1;
+  transform: none;
+  clip-path: polygon(0 0, 18% 9%, 34% 26%, 39% 48%, 47% 65%, 50% 45%, 57% 63%, 66% 47%, 100% 7%, 86% 63%, 71% 76%, 61% 76%, 56% 100%, 50% 83%, 44% 100%, 38% 77%, 28% 76%, 14% 65%);
+  content: "";
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="thanksgiving"] .face-mouth {
+  top: 63.8%;
+  left: 41%;
+  width: 18%;
+  height: 22%;
+  border-radius: 0;
+  background: #ff941e;
+  clip-path: polygon(0 0, 31% 17%, 61% 10%, 100% 0, 82% 72%, 56% 100%, 29% 78%, 13% 48%);
+  opacity: 1;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="idle"] .face-mouth {
+  display: none;
+}
+
+@keyframes ozo-gasp { to { transform: scale(.96) rotate(-8deg); } }
+@keyframes ozo-anxious-mouth { to { transform: scaleX(.9) translateY(-1%); } }
+@keyframes ozo-sweat-fall { to { transform: translateY(3%); } }
+@keyframes ozo-glitch-shear {
+  to { clip-path: polygon(0 0, 100% 22%, 100% 100%, 0 100%); }
+}
+@keyframes ozo-gaming-tile-frame { to { opacity: 1; } }
+@keyframes ozo-gaming-mouth-frame { to { background: #fff; } }
+@keyframes ozo-pingpong-left-frame {
+  0%, 15%, 47%, 65%, 97%, 100% { top: 37%; }
+  22%, 30%, 72%, 80% { top: 2.8%; }
+}
+@keyframes ozo-pingpong-right-frame {
+  0%, 15%, 22%, 30%, 72%, 80%, 97%, 100% { top: 2.8%; }
+  47%, 50%, 65% { top: 37%; }
+}
+@keyframes ozo-pingpong-ball-frame {
+  0%, 100% { top: 30.7%; left: 65.4%; }
+  25% { top: 2.8%; left: 27.7%; }
+  50% { top: 52%; left: 65.4%; }
+  75% { top: 18%; left: 27.7%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ozo-face[data-face-pack="ozo-classic"] *,
+  .ozo-face[data-face-pack="ozo-classic"] *::before,
+  .ozo-face[data-face-pack="ozo-classic"] *::after {
+    animation-duration: 3s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .15s !important;
+  }
+}

@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0878ff" />
+    <meta name="theme-color" content="#0075ff" />
     <meta
       name="description"
       content="Meet Ozo, a little AI companion with a lot of personality."
     />
     <title>Ozo — your AI companion</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link id="face-pack-styles" rel="stylesheet" href="./face-packs/ozo-classic/faces.css" />
     <script src="./app.js" defer></script>
   </head>
   <body>
@@ -40,7 +41,7 @@
             <span>Ozo · AI companion</span>
           </div>
           <button class="sidebar-settings" id="settings-open" type="button" aria-label="Open API settings">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
             <span>Settings</span>
           </button>
         </div>
@@ -114,17 +115,78 @@
 
     <dialog class="settings-dialog" id="settings-dialog">
       <form class="settings-card" id="settings-form" method="dialog">
-        <button class="dialog-close" id="settings-close" type="button" aria-label="Close settings">×</button>
-        <span class="settings-icon" aria-hidden="true">✳</span>
-        <p class="eyebrow">ONE QUICK SETUP</p>
-        <h2>Connect your OpenRouter key</h2>
-        <p class="settings-description">Your local keys.json is loaded automatically. You can also paste a key for this browser session only.</p>
-        <label class="key-label" for="api-key">OpenRouter API key</label>
-        <input id="api-key" name="api-key" type="password" placeholder="sk-or-v1-..." autocomplete="off" spellcheck="false" />
-        <p class="settings-error" id="settings-error" role="alert"></p>
-        <button class="connect-button" type="submit">Use key for this session <span aria-hidden="true">→</span></button>
-        <a class="key-link" href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">Get a key from OpenRouter ↗</a>
-        <p class="settings-footnote">Free model availability and rate limits are managed by OpenRouter.</p>
+        <aside class="settings-sidebar" aria-label="Settings sections">
+          <div class="settings-sidebar-heading">
+            <span class="settings-sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l-.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+            </span>
+            <span>Settings</span>
+          </div>
+          <nav class="settings-nav" aria-label="Settings">
+            <button class="settings-nav-item is-active" type="button" data-settings-tab="connection" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16"/><circle cx="8" cy="7.5" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="10" cy="16.5" r="1.5"/></svg>
+              <span>Connection</span>
+            </button>
+            <button class="settings-nav-item" type="button" data-settings-tab="faces" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 10h.01M16 10h.01M8 14c1.1 1.2 2.2 1.8 4 1.8s2.9-.6 4-1.8"/></svg>
+              <span>Face pack</span>
+            </button>
+            <button class="settings-nav-item" type="button" data-settings-tab="developer" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+              <span>Dev mode</span>
+            </button>
+          </nav>
+          <p class="settings-sidebar-note">Your API key is used only for OpenRouter requests from this browser.</p>
+        </aside>
+        <div class="settings-main">
+          <header class="settings-main-header">
+            <div>
+              <p class="eyebrow">OZO PREFERENCES</p>
+              <h2 id="settings-page-title">Connection</h2>
+            </div>
+            <button class="dialog-close" id="settings-close" type="button" aria-label="Close settings">×</button>
+          </header>
+          <section class="settings-page" data-settings-page="connection">
+            <p class="settings-description">Ozo loads <code>keys.json</code> or <code>key.json</code> when served locally. If the key omits <code>sk-or-v1-</code>, Ozo adds it before sending the request.</p>
+            <label class="key-label" for="api-key">OpenRouter API key</label>
+            <input id="api-key" name="api-key" type="password" placeholder="Key or sk-or-v1-..." autocomplete="off" spellcheck="false" />
+            <p class="key-file-label">Or load a JSON key file</p>
+            <div class="file-picker-wrap">
+              <input class="file-picker-input" id="key-file" type="file" accept=".json,application/json" />
+              <label class="file-picker" for="key-file">
+                <span class="file-picker-icon" aria-hidden="true">↑</span>
+                <span class="file-picker-copy"><strong>Choose key file</strong><small id="key-file-name">key.json or keys.json</small></span>
+                <span class="file-picker-action">Browse</span>
+              </label>
+            </div>
+            <p class="settings-error" id="settings-error" role="alert"></p>
+            <button class="connect-button" type="submit">Use key for this session <span aria-hidden="true">→</span></button>
+            <a class="key-link" href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">Get a key from OpenRouter ↗</a>
+            <p class="settings-footnote">A loaded key is verified by OpenRouter when you send your first message.</p>
+          </section>
+          <section class="settings-page" data-settings-page="faces" hidden>
+            <p class="eyebrow">MAKE OZO YOURS</p>
+            <h3 id="face-pack-title">Face pack</h3>
+            <p class="face-pack-help">Choose one pack.json manifest and its matching CSS file together.</p>
+            <div class="file-picker-wrap">
+              <input class="file-picker-input" id="face-pack-files" type="file" accept=".json,.css,application/json,text/css" multiple />
+              <label class="file-picker" for="face-pack-files">
+                <span class="file-picker-icon" aria-hidden="true">✦</span>
+                <span class="file-picker-copy"><strong>Choose face-pack files</strong><small id="face-pack-file-names">JSON manifest + CSS stylesheet</small></span>
+                <span class="file-picker-action">Browse</span>
+              </label>
+            </div>
+            <p class="face-pack-status" id="face-pack-status" role="status">Ozo Classic is active.</p>
+            <button class="restore-pack-button" id="restore-face-pack" type="button">Restore Ozo Classic</button>
+          </section>
+          <section class="settings-page" data-settings-page="developer" hidden>
+            <p class="eyebrow">RESPONSE INSPECTION</p>
+            <h3>Dev mode</h3>
+            <p class="developer-help">Show the latest assistant text exactly as received. It stays plain text, including face tags, and does not change Ozo's face.</p>
+            <button class="raw-response-button" id="show-raw-response" type="button" aria-controls="raw-response-output" aria-expanded="false" disabled>Show raw response</button>
+            <pre class="raw-response-output" id="raw-response-output" hidden></pre>
+          </section>
+        </div>
       </form>
     </dialog>
   </body>
