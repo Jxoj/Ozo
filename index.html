@@ -21,6 +21,7 @@
             <span class="brand-mark" aria-hidden="true">o</span>
             <span class="brand-name">ozo<span class="brand-period">.</span></span>
           </a>
+          <button class="sidebar-chats-toggle" id="toggle-chats" type="button" aria-expanded="false">Chats</button>
           <button class="sidebar-new-chat" id="new-chat" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             <span>New chat</span>
@@ -29,10 +30,13 @@
 
         <div class="sidebar-history">
           <p class="sidebar-label">YOUR CHATS</p>
-          <div class="empty-history">
+          <div class="empty-history" id="empty-history">
             <span class="empty-history-icon" aria-hidden="true">✦</span>
             <span>Conversations will appear here</span>
           </div>
+          <div class="chat-list" id="chat-list" aria-label="Saved chats"></div>
+          <p class="sidebar-label agent-history-label">AGENT SESSIONS</p>
+          <div class="chat-list" id="agent-session-list" aria-label="Saved agent sessions"></div>
         </div>
 
         <div class="sidebar-footer">
@@ -71,7 +75,7 @@
               </div>
             </div>
           </div>
-          <span class="header-badge"><span aria-hidden="true">✳</span> OpenRouter models</span>
+          <span class="header-badge" id="provider-badge"><span aria-hidden="true">✳</span> Groq Free plan</span>
         </header>
 
         <section class="chat-panel" aria-label="Chat with Ozo">
@@ -96,12 +100,19 @@
               <div class="composer-bottom">
                 <div class="model-picker">
                   <span class="model-sparkle" aria-hidden="true">✳</span>
-                  <label class="sr-only" for="model-select">Free model</label>
-                  <select id="model-select" title="Choose a free OpenRouter model">
-                    <option value="openrouter/free">Auto · best free model</option>
+                  <label class="sr-only" for="model-select">Groq model</label>
+                  <select id="model-select" title="Choose a model available to your Groq Free account">
+                    <option value="openai/gpt-oss-20b">GPT-OSS 20B · fast</option>
+                    <option value="openai/gpt-oss-120b">GPT-OSS 120B · capable</option>
+                    <option value="qwen/qwen3.8-27b">Qwen 3.8 27B · reasoning</option>
                   </select>
                   <span class="free-pill">FREE</span>
                 </div>
+                <button class="agent-toggle" id="agent-toggle" type="button" aria-pressed="false" title="Switch to agent mode. Select a project to use workspace tools.">
+                  <span class="agent-toggle-eyes" aria-hidden="true">● ●</span>
+                  <span class="agent-toggle-terminal" aria-hidden="true">&gt;_</span>
+                  <span class="sr-only">Enable agent mode</span>
+                </button>
                 <button class="send-button" id="send-button" type="submit" aria-label="Send message" title="Send message">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
                 </button>
@@ -112,6 +123,70 @@
         </section>
       </main>
     </div>
+
+    <dialog class="setup-dialog" id="setup-dialog" aria-labelledby="setup-title">
+      <form class="setup-card" id="setup-form" method="dialog">
+        <p class="eyebrow">WELCOME TO OZO</p>
+        <h2 id="setup-title">Let's set things up.</h2>
+        <section class="setup-step" data-setup-step="welcome">
+          <label for="setup-name">What would you like Ozo to call you?</label>
+          <input id="setup-name" maxlength="60" autocomplete="given-name" placeholder="Your name" />
+          <div class="setup-notifications">
+            <div><strong>Stay in the loop</strong><small>Allow notifications for updates from Ozo. You can decide now or skip.</small></div>
+            <button class="setup-secondary" id="setup-notifications" type="button">Enable notifications</button>
+            <span class="setup-status" id="notification-status" role="status"></span>
+          </div>
+        </section>
+        <section class="setup-step" data-setup-step="workspace" hidden>
+          <p>Choose a workspace folder for Agent mode. Ozo can only read and write inside the folder you select.</p>
+          <button class="setup-secondary" id="setup-workspace" type="button">Choose workspace folder</button>
+          <p class="setup-status" id="setup-workspace-status" role="status">You can skip this and set it up later.</p>
+        </section>
+        <section class="setup-step" data-setup-step="local-choice" hidden>
+          <p>Would you like to try on-device Gemini Nano? It only runs in supported desktop Chrome. Otherwise, Ozo uses Groq.</p>
+          <div class="setup-actions">
+            <button class="setup-secondary" id="setup-use-groq" type="button">Use Groq</button>
+            <button class="setup-primary" id="setup-try-local" type="button">Try local AI</button>
+          </div>
+        </section>
+        <section class="setup-step" data-setup-step="local-check" hidden>
+          <p id="local-ai-instructions">Checking whether this browser supports on-device AI…</p>
+          <progress id="local-ai-progress" max="1" value="0" hidden></progress>
+          <p class="setup-status" id="local-ai-status" role="status"></p>
+          <div class="setup-actions">
+            <button class="setup-secondary" id="setup-local-back" type="button">Use Groq instead</button>
+            <button class="setup-primary" id="setup-local-next" type="button" disabled>Check availability</button>
+          </div>
+        </section>
+        <footer class="setup-footer">
+          <button class="setup-secondary" id="setup-back" type="button" hidden>Back</button>
+          <span class="setup-progress" id="setup-progress">1 of 3</span>
+          <button class="setup-primary" id="setup-next" type="button">Next</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-title">
+      <form class="setup-card" id="project-form" method="dialog">
+        <p class="eyebrow">AGENT MODE</p>
+        <h2 id="project-title">Choose a project</h2>
+        <p>Agent conversations are separate from regular chats. Pick an existing project or create a folder inside your selected workspace.</p>
+        <label for="project-select">Existing project</label>
+        <select id="project-select"><option value="">Choose a project…</option></select>
+        <label for="project-name">Or create a new project</label>
+        <input id="project-name" maxlength="80" placeholder="project-name" />
+        <p class="setup-status" id="project-status" role="status"></p>
+        <footer class="setup-footer">
+          <button class="setup-secondary" id="project-cancel" type="button">Cancel</button>
+          <button class="setup-primary" id="project-open" type="button">Open project</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title">
+      <header><h2 id="preview-title">Project preview</h2><button class="dialog-close" id="preview-close" type="button" aria-label="Close preview">×</button></header>
+      <iframe id="project-preview" title="Isolated project site preview" sandbox="allow-scripts"></iframe>
+    </dialog>
 
     <dialog class="settings-dialog" id="settings-dialog">
       <form class="settings-card" id="settings-form" method="dialog">
@@ -135,8 +210,14 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
               <span>Dev mode</span>
             </button>
+            <button class="settings-nav-item" type="button" data-settings-tab="memory" aria-pressed="false">
+              <span aria-hidden="true">✦</span><span>Memory</span>
+            </button>
+            <button class="settings-nav-item" type="button" data-settings-tab="workspace" aria-pressed="false">
+              <span aria-hidden="true">⌂</span><span>Workspace &amp; AI</span>
+            </button>
           </nav>
-          <p class="settings-sidebar-note">Your API key is used only for OpenRouter requests from this browser.</p>
+          <p class="settings-sidebar-note">Your API key is used only for Groq requests from this browser.</p>
         </aside>
         <div class="settings-main">
           <header class="settings-main-header">
@@ -147,9 +228,9 @@
             <button class="dialog-close" id="settings-close" type="button" aria-label="Close settings">×</button>
           </header>
           <section class="settings-page" data-settings-page="connection">
-            <p class="settings-description">Ozo loads <code>keys.json</code> or <code>key.json</code> when served locally. If the key omits <code>sk-or-v1-</code>, Ozo adds it before sending the request.</p>
-            <label class="key-label" for="api-key">OpenRouter API key</label>
-            <input id="api-key" name="api-key" type="password" placeholder="Key or sk-or-v1-..." autocomplete="off" spellcheck="false" />
+            <p class="settings-description">Ozo loads <code>keys.json</code> or <code>key.json</code> when served locally. If your Groq key omits <code>gsk_</code>, Ozo adds it. OpenRouter keys are not compatible.</p>
+            <label class="key-label" for="api-key">Groq API key</label>
+            <input id="api-key" name="api-key" type="password" placeholder="Groq key or gsk_..." autocomplete="off" spellcheck="false" />
             <p class="key-file-label">Or load a JSON key file</p>
             <div class="file-picker-wrap">
               <input class="file-picker-input" id="key-file" type="file" accept=".json,application/json" />
@@ -161,8 +242,8 @@
             </div>
             <p class="settings-error" id="settings-error" role="alert"></p>
             <button class="connect-button" type="submit">Use key for this session <span aria-hidden="true">→</span></button>
-            <a class="key-link" href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">Get a key from OpenRouter ↗</a>
-            <p class="settings-footnote">A loaded key is verified by OpenRouter when you send your first message.</p>
+            <a class="key-link" href="https://console.groq.com/keys" target="_blank" rel="noreferrer">Get a key from Groq ↗</a>
+            <p class="settings-footnote">A loaded key is verified by Groq when you send your first message. Model availability, pricing, and free-tier limits depend on your Groq account.</p>
           </section>
           <section class="settings-page" data-settings-page="faces" hidden>
             <p class="eyebrow">MAKE OZO YOURS</p>
@@ -185,6 +266,30 @@
             <p class="developer-help">Show the latest assistant text exactly as received. It stays plain text, including face tags, and does not change Ozo's face.</p>
             <button class="raw-response-button" id="show-raw-response" type="button" aria-controls="raw-response-output" aria-expanded="false" disabled>Show raw response</button>
             <pre class="raw-response-output" id="raw-response-output" hidden></pre>
+          </section>
+          <section class="settings-page" data-settings-page="memory" hidden>
+            <p class="eyebrow">PERSONAL CONTEXT</p>
+            <h3>Ozo's memory</h3>
+            <p class="developer-help">Saved memories stay in this browser's local storage. Ozo can add a memory when it calls its memory_save tool.</p>
+            <div class="memory-list" id="memory-list" aria-live="polite"></div>
+            <button class="restore-pack-button" id="clear-memory" type="button">Clear all memories</button>
+          </section>
+          <section class="settings-page" data-settings-page="workspace" hidden>
+            <p class="eyebrow">LOCAL FEATURES</p>
+            <h3>Workspace &amp; AI</h3>
+            <p class="developer-help">Selected folder: <strong id="workspace-name">Not selected</strong>. Ozo only gets access after you select a folder.</p>
+            <button class="restore-pack-button" id="settings-workspace" type="button">Choose workspace folder</button>
+            <p class="developer-help" id="workspace-settings-status" role="status"></p>
+            <label class="key-label" for="ai-provider-select">Chat provider</label>
+            <select id="ai-provider-select">
+              <option value="groq">Groq (online)</option>
+              <option value="local">Gemini Nano (on-device)</option>
+            </select>
+            <p class="developer-help" id="ai-provider-status">Local AI has not been tested on this browser.</p>
+            <button class="restore-pack-button" id="test-local-ai" type="button">Set up or test local AI</button>
+            <label class="key-label" for="preferred-name">What should Ozo call you?</label>
+            <input id="preferred-name" maxlength="60" placeholder="Your name" />
+            <button class="connect-button" id="save-preferences" type="button">Save preferences</button>
           </section>
         </div>
       </form>

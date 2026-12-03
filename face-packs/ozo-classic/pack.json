@@ -21,6 +21,7 @@
     { "tag": "Glitchy", "expression": "glitchy", "caption": "A tiny brain freeze", "background": "#0075ff", "frames": 2, "frameDurationMs": 1400 },
     { "tag": "Gaming", "expression": "gaming", "caption": "Playing Breakblocks", "background": "#0075ff", "frames": 2, "frameDurationMs": 1200 },
     { "tag": "Ping Pong", "expression": "pingpong", "caption": "Playing Ping Pong", "background": "#0075ff", "frames": 2, "frameDurationMs": 1600 },
+    { "tag": "Coder", "expression": "coder", "caption": "Working on your project", "background": "#0075ff" },
     { "tag": "Intruder", "expression": "intruder", "caption": "Something feels off", "background": "#0075ff" },
     { "tag": "Christmas", "expression": "christmas", "caption": "A little holiday cheer", "background": "linear-gradient(116deg, #00ff00 0 48%, #ff0000 48% 100%)" },
     { "tag": "Halloween", "expression": "halloween", "caption": "A spooky little mood", "background": "#ff941e" },

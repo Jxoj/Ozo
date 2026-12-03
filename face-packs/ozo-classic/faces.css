@@ -228,16 +228,16 @@
 }
 
 .ozo-face[data-face-pack="ozo-classic"][data-expression="gaming"] .face-eye {
-  top: 3.4%;
-  left: 29.8%;
-  width: 8.1%;
-  height: 7.8%;
-  border-radius: 18% / 22%;
+  top: 7%;
+  left: 17%;
+  width: 8%;
+  height: 7%;
+  border-radius: 10% / 16%;
+  background: #ff657a;
   box-shadow:
-    12.6cqw 0 #fff, 25.2cqw 0 #fff,
-    0 9.6cqh #fff, 12.6cqw 9.6cqh #fff, 25.2cqw 9.6cqh #fff,
-    0 19.2cqh #fff, 12.6cqw 19.2cqh #fff, 25.2cqw 19.2cqh #fff,
-    0 28.8cqh #fff, 25.2cqw 28.8cqh #fff;
+    11cqw 0 0 #ff657a, 22cqw 0 0 #ff657a, 33cqw 0 0 #ff657a, 44cqw 0 0 #ff657a, 55cqw 0 0 #ff657a,
+    0 9.5cqh 0 #ffc857, 11cqw 9.5cqh 0 #ffc857, 22cqw 9.5cqh 0 #ffc857, 33cqw 9.5cqh 0 #ffc857, 44cqw 9.5cqh 0 #ffc857, 55cqw 9.5cqh 0 #ffc857,
+    0 19cqh 0 #4de2d1, 11cqw 19cqh 0 #4de2d1, 22cqw 19cqh 0 #4de2d1, 33cqw 19cqh 0 #4de2d1, 44cqw 19cqh 0 #4de2d1, 55cqw 19cqh 0 #4de2d1;
 }
 
 .ozo-face[data-face-pack="ozo-classic"][data-expression="gaming"] .face-eye-right {
@@ -245,26 +245,28 @@
 }
 
 .ozo-face[data-face-pack="ozo-classic"][data-expression="gaming"] .face-symbol::before {
-  top: 22.5%;
-  left: 46.5%;
-  width: 6.9%;
-  height: 12.2%;
-  border-radius: 12% / 8%;
-  background: #000;
+  top: 75%;
+  left: 49%;
+  width: 2.8%;
+  height: 4.9%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 .6cqw #fff;
   content: "";
-  opacity: 0;
+  opacity: 1;
   transform: none;
-  animation: ozo-gaming-tile-frame 1.2s ease-in-out infinite alternate;
+  animation: ozo-gaming-ball-flight 2.8s linear infinite;
 }
 
 .ozo-face[data-face-pack="ozo-classic"][data-expression="gaming"] .face-mouth {
-  top: 67.2%;
-  left: 34.3%;
-  width: 31.5%;
-  height: 30%;
-  border-radius: 8% / 5%;
+  top: 86%;
+  left: 42%;
+  width: 18%;
+  height: 4.5%;
+  border-radius: 4% / 18%;
+  background: #fff;
   opacity: 1;
-  animation: ozo-gaming-mouth-frame 1.2s ease-in-out infinite alternate;
+  animation: ozo-gaming-paddle-track 2.8s ease-in-out infinite;
 }
 
 .ozo-face[data-face-pack="ozo-classic"][data-expression="pingpong"] .face-eye-left {
@@ -287,6 +289,49 @@
   border-radius: 8% / 5%;
   opacity: 1;
   animation: ozo-pingpong-ball-frame 1.8s linear infinite;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="coder"] .face-glitch {
+  background:
+    linear-gradient(#44464a 0 16%, transparent 16%),
+    repeating-linear-gradient(180deg, #000 0 8.5%, transparent 8.5% 10.1%),
+    linear-gradient(90deg, transparent 0 7%, #ff8e1c 7% 42%, transparent 42% 46%, #ff164b 46% 70%, transparent 70%);
+  opacity: 1;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="coder"] .face-eye {
+  top: 29%;
+  height: 23%;
+  border-radius: 6% / 12%;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="coder"] .face-eye-left {
+  background: #45d6ef;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="coder"] .face-eye-right {
+  background: #7fe05a;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="coder"] .face-symbol::before {
+  top: 1%;
+  left: 3%;
+  content: "</>";
+  color: #43d5ee;
+  font: 900 8cqw/1 ui-monospace, monospace;
+  opacity: 1;
+  transform: none;
+}
+
+.ozo-face[data-face-pack="ozo-classic"][data-expression="coder"] .face-mouth {
+  top: 72%;
+  left: 30%;
+  width: 40%;
+  height: 3%;
+  border-radius: 10px;
+  background: #75df62;
+  opacity: .9;
+  animation: ozo-coder-cursor 1s steps(2, end) infinite;
 }
 
 .ozo-face[data-face-pack="ozo-classic"][data-expression="intruder"] .face-eye-left {
@@ -341,8 +386,22 @@
 @keyframes ozo-glitch-shear {
   to { clip-path: polygon(0 0, 100% 22%, 100% 100%, 0 100%); }
 }
-@keyframes ozo-gaming-tile-frame { to { opacity: 1; } }
-@keyframes ozo-gaming-mouth-frame { to { background: #fff; } }
+@keyframes ozo-gaming-ball-flight {
+  0%, 100% { top: 75%; left: 49%; }
+  16% { top: 37%; left: 28%; }
+  32% { top: 53%; left: 18%; }
+  50% { top: 77%; left: 35%; }
+  67% { top: 39%; left: 72%; }
+  84% { top: 58%; left: 80%; }
+}
+@keyframes ozo-gaming-paddle-track {
+  0%, 100% { left: 42%; }
+  16% { left: 21%; }
+  32% { left: 14%; }
+  50% { left: 28%; }
+  67% { left: 62%; }
+  84% { left: 68%; }
+}
 @keyframes ozo-pingpong-left-frame {
   0%, 15%, 47%, 65%, 97%, 100% { top: 37%; }
   22%, 30%, 72%, 80% { top: 2.8%; }
@@ -357,13 +416,13 @@
   50% { top: 52%; left: 65.4%; }
   75% { top: 18%; left: 27.7%; }
 }
+@keyframes ozo-coder-cursor { 50% { opacity: .12; } }
 
 @media (prefers-reduced-motion: reduce) {
   .ozo-face[data-face-pack="ozo-classic"] *,
   .ozo-face[data-face-pack="ozo-classic"] *::before,
   .ozo-face[data-face-pack="ozo-classic"] *::after {
-    animation-duration: 3s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .15s !important;
+    animation: none !important;
+    transition-duration: .01ms !important;
   }
 }
